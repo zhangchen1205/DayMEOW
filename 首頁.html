@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeowDay - 首頁</title>
+    <link rel="icon" type="image/png" href="./image/可愛貓狗圓形徽章標誌.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./首頁.css">
+
+<body>
+    <!-- 最上面導覽列 -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top px-3 py-2">
+        <div class="container-fluid">
+            <!-- 漢堡側邊欄 -->
+            <button class="btn btn-outline-secondary d-lg-none me-2" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#sidebarMenu">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <!-- 上方導覽列左側 MeowDay 首頁連結 -->
+            <div class="d-flex align-items-center">
+                <a class="navbar-brand fw-bold text-warning-emphasis fs-4 mb-0 me-2" href="首頁.html">
+                    <img src="./image/可愛貓狗圓形徽章標誌.png" class="logo">MeowDay首頁
+                </a>
+                <span class="text-muted small border-start ps-2">
+                    今天也要好好紀錄貓咪
+                </span>
+            </div>
+
+            <!-- 中間：搜尋欄 -->
+            <form class="d-none d-md-flex mx-auto" style="width: 38%;" role="search">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input class="form-control bg-light border-start-0" type="search" placeholder="搜尋貓咪名字、照護或健康紀錄..."
+                        aria-label="Search">
+                </div>
+            </form>
+
+        </div>
+    </nav>
+
+    <!-- 主內容 -->
+    <div class="d-flex">
+        <!-- 左側邊欄：4個頁面 -->
+        <div class="offcanvas-lg offcanvas-start bg-white border-end sidebar-nav" id="sidebarMenu">
+            <div class="offcanvas-header border-bottom">
+                <h5 class="offcanvas-title fw-bold"><img src="./image/可愛貓狗圓形徽章標誌.png" class="logo">MeowDay 選單</h5>
+            </div>
+            <div class="offcanvas-body p-3">
+                <form class="d-flex d-lg-none mb-3 w-100" role="search">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i
+                                class="bi bi-search text-muted"></i></span>
+                        <input class="form-control bg-light border-start-0" type="search"
+                            placeholder="搜尋貓咪名字、照護或健康紀錄..." aria-label="Search">
+                    </div>
+                </form>
+                <ul class="nav nav-fill nav-pills flex-column gap-2 w-100">
+                    <li class="nav-item">
+                        <a class="nav-link rounded-3" href="寵物管理.html">
+                            <i class="bi bi-window-plus me-2"></i>寵物管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link rounded-3" href="日常照護.html">
+                            <i class="bi bi-calendar2-check me-2"></i>日常照護
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link rounded-3" href="健康管理.html">
+                            <i class="bi bi-heart-pulse me-2"></i>健康管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link rounded-3" href="體重紀錄.html">
+                            <i class="bi bi-graph-up-arrow me-2"></i>體重紀錄
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+        <!-- 右邊內容區 -->
+        <main class="flex-grow-1 p-4">
+            <div class="container-fluid">
+
+                <!-- 上方歡迎標語 + 日期 -->
+                <div class="row g-3 justify-content-lg-between mb-4">
+                    <div class="col-12 col-lg-7">
+                        <h3 class="fw-bold mb-1">早安，鏟屎官！👋</h3>
+                        <p class="text-muted mb-0">先看看今日即時狀態與近期提醒吧！</p>
+                    </div>
+                    <div class="col-auto ms-auto">
+                        <div class="card px-3 py-2 bg-white">
+                            <div class="d-flex justify-content-end">
+                                <div>
+                                    <div>
+                                        <i class="bi bi-sun-fill text-warning me-1"></i>
+                                        <span class="fw-bold" id="todayDate">11/25(三)</span>
+                                    </div>
+                                </div>
+                                <div class="fw-bold text-warning-emphasis">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 上半部卡片:重要提醒（健康提醒：預定回診、疫苗事項、健檢日期、驅蟲日期） -->
+                <div class="card p-3 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-bell-fill text-danger me-2"></i>重要提醒 · 健康排程
+                        </h5>
+                        <a href="健康管理.html" class="btn btn-sm btn-outline-warning">管理所有提醒</a>
+                    </div>
+
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
+
+                        <!-- 預定回診 -->
+                        <div class="col">
+                            <div class="p-3 rounded-3 bg-primary-subtle border border-primary-subtle h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-primary">預定回診</span>
+                                    <i class="bi bi-hospital text-primary fs-5"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1">小花 · 牙科追蹤回診</h6>
+                                <p class="small text-muted mb-2">日期：2026/12/05（週六）</p>
+                                <span class="small fw-semibold text-primary">還有 10 天</span>
+                            </div>
+                        </div>
+
+                        <!-- 疫苗事項 -->
+                        <div class="col">
+                            <div class="p-3 rounded-3 bg-warning-subtle border border-warning-subtle h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-warning text-dark">疫苗事項</span>
+                                    <i class="bi bi-shield-plus text-warning-emphasis fs-5"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1">橘子 · 五合一疫苗</h6>
+                                <p class="small text-muted mb-2">日期：2026/12/18（週五）</p>
+                                <span class="small fw-semibold text-warning-emphasis">還有 23 天</span>
+                            </div>
+                        </div>
+
+                        <!-- 健檢日期 -->
+                        <div class="col">
+                            <div class="p-3 rounded-3 bg-success-subtle border border-success-subtle h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-success">健檢日期</span>
+                                    <i class="bi bi-activity text-success fs-5"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1">全家 · 年度血檢</h6>
+                                <p class="small text-muted mb-2">日期：2027/01/10（週日）</p>
+                                <span class="small fw-semibold text-success">排程規劃中</span>
+                            </div>
+                        </div>
+
+                        <!-- 驅蟲日期 -->
+                        <div class="col">
+                            <div class="p-3 rounded-3 bg-danger-subtle border border-danger-subtle h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-danger">驅蟲日期</span>
+                                    <i class="bi bi-bug-fill text-danger fs-5"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1">全家 · 每月體內外驅蟲</h6>
+                                <p class="small text-muted mb-2">日期：2026/11/28（週六）</p>
+                                <span class="small fw-semibold text-danger">剩餘 3 天，請準備滴劑</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 下半部卡片:家庭成員（3 隻貓咪卡片 + 1 張新增寵物卡片） -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-house-heart-fill text-warning me-2"></i>家庭成員（3 隻貓咪）
+                    </h5>
+                    <a href="寵物管理.html" class="btn btn-sm btn-outline-secondary">管理寵物檔案</a>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+
+                    <!-- 大橘 -->
+                    <div class="col">
+                        <div class="card cat-card h-100 p-3">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="./image/大橘.jpg" alt="大橘"
+                                    class="rounded-circle object-fit-cover me-3 border border-2 border-warning"
+                                    width="64" height="64">
+                                <div>
+                                    <h5 class="fw-bold mb-1">大橘 <span
+                                            class="badge bg-info-subtle text-info-emphasis fs-6">哥哥</span></h5>
+                                    <span class="text-muted small">橘白米克斯 · 7歲</span>
+                                </div>
+                            </div>
+                            <div class="bg-light rounded-3 p-2 mb-3 small">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted">目前體重</span>
+                                    <span class="fw-bold">8 kg</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">今日照護</span>
+                                    <span class="text-success fw-semibold"><i
+                                            class="bi bi-check-circle-fill me-1"></i>已完成餵食</span>
+                                </div>
+                            </div>
+                            <a href="寵物管理.html" class="btn btn-outline-warning btn-sm w-100 mt-auto">查看檔案</a>
+                        </div>
+                    </div>
+
+                    <!-- 小花 -->
+                    <div class="col">
+                        <div class="card cat-card h-100 p-3">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="./image/小花.jpg" alt="小花"
+                                    class="rounded-circle object-fit-cover me-3 border border-2 border-warning"
+                                    width="64" height="64">
+                                <div>
+                                    <h5 class="fw-bold mb-1">小花 <span
+                                            class="badge bg-danger-subtle text-danger-emphasis fs-6">姐姐</span></h5>
+                                    <span class="text-muted small">三花米克斯 · 7 歲</span>
+                                </div>
+                            </div>
+                            <div class="bg-light rounded-3 p-2 mb-3 small">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted">目前體重</span>
+                                    <span class="fw-bold">7 kg</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">健康提醒</span>
+                                    <span class="text-danger fw-semibold"><i
+                                            class="bi bi-exclamation-circle-fill me-1"></i>3天後驅蟲</span>
+                                </div>
+                            </div>
+                            <a href="寵物管理.html" class="btn btn-outline-warning btn-sm w-100 mt-auto">查看檔案</a>
+                        </div>
+                    </div>
+
+                    <!-- 橘子 -->
+                    <div class="col">
+                        <div class="card cat-card h-100 p-3">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="./image/橘子.jpg" alt="橘子"
+                                    class="rounded-circle object-fit-cover me-3 border border-2 border-warning"
+                                    width="64" height="64">
+                                <div>
+                                    <h5 class="fw-bold mb-1">橘子 <span
+                                            class="badge bg-info-subtle text-info-emphasis fs-6">妹妹</span></h5>
+                                    <span class="text-muted small">橘白米克斯 · 4 歲</span>
+                                </div>
+                            </div>
+                            <div class="bg-light rounded-3 p-2 mb-3 small">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted">目前體重</span>
+                                    <span class="fw-bold">4 kg</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">今日照護</span>
+                                    <span class="text-warning-emphasis fw-semibold"><i
+                                            class="bi bi-clock-fill me-1"></i>已餵食益生菌</span>
+                                </div>
+                            </div>
+                            <a href="寵物管理.html" class="btn btn-outline-warning btn-sm w-100 mt-auto">查看檔案</a>
+                        </div>
+                    </div>
+
+                    <!-- 新增寵物 -->
+                    <div class="col">
+                        <a href="寵物管理.html" class="text-decoration-none">
+                            <div
+                                class="card add-pet-card h-100 p-3 d-flex flex-column justify-content-center align-items-center text-center">
+                                <div class="rounded-circle bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center mb-3"
+                                    style="width: 56px; height: 56px;">
+                                    <i class="bi bi-plus-lg fs-3"></i>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-1">新增寵物</h6>
+                                <p class="small text-muted mb-0">建立新的貓咪生活檔案</p>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="./首頁js.js"></script>
+</body>
+
+</html>
