@@ -155,10 +155,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// 健康管理-新增近期健康紀錄
+// 健康管理-新增近期健康紀錄+刪除
 const phyRecordForm = document.getElementById('phyyRecordForm');
 const healthRecordList = document.getElementById('healthRecordList'); // 對應近期健康紀錄的 <ul>
 const addPhyyModalEl = document.getElementById('addPhyyModal');
+
+// 健康管理 - 新增疫苗紀錄 + 刪除
+const vaccineRecordForm = document.getElementById('vaccineRecordForm');
+const vaccineRecordList = document.getElementById('vaccineRecordList');
+const addVaccineModalEl = document.getElementById('addVaccineModal');
 
 // 取得今天日期，格式為 YYYY/MM/DD
 function getTodayFormatted() {
@@ -169,105 +174,135 @@ function getTodayFormatted() {
     return `${year}/${month}/${day}`;
 }
 
-phyRecordForm.addEventListener('submit', function (event) {
-    event.preventDefault(); // 阻止表單送出後重新整理頁面
-
-    const catInput = document.getElementById('phyyCat');
-    const titleInput = document.getElementById('phyyTitle');
-    const detailInput = document.getElementById('phyyDetail');
-
-    const catName = catInput.value.trim();
-    const titleText = titleInput.value.trim();
-    const detailText = detailInput.value.trim();
-    const dateText = getTodayFormatted();
-
-    if (!catName || !titleText) return;
-
-    // 建立 <li> 元素
+// 共用：建立包含「右側日期 + 刪除按鈕」的 <li>
+function createRecordItem({ title, subtitle = '', date, deleteTitle = '刪除紀錄' }) {
     const li = document.createElement('li');
     li.className = 'list-group-item px-0 d-flex justify-content-between align-items-start';
 
     // 左側文字容器
     const contentDiv = document.createElement('div');
 
-    // 第一行：貓咪名稱 · 紀錄摘要
     const titleDiv = document.createElement('div');
     titleDiv.className = 'fw-semibold';
-    titleDiv.textContent = `${catName} · ${titleText}`;
+    titleDiv.textContent = title;
     contentDiv.appendChild(titleDiv);
 
-    // 第二行：有填寫才建立，避免出現空白行
-    if (detailText) {
+    if (subtitle) {
         const detailDiv = document.createElement('div');
         detailDiv.className = 'text-muted';
-        detailDiv.textContent = detailText;
+        detailDiv.textContent = subtitle;
         contentDiv.appendChild(detailDiv);
     }
 
-    // 右側日期
+    // 右側容器：日期 + 刪除按鈕
+    const rightDiv = document.createElement('div');
+    rightDiv.className = 'd-flex align-items-center gap-2 ms-2';
+
     const dateSpan = document.createElement('span');
-    dateSpan.className = 'text-muted text-nowrap ms-2';
-    dateSpan.textContent = dateText;
+    dateSpan.className = 'text-muted text-nowrap';
+    dateSpan.textContent = date;
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'btn btn-sm btn-outline-danger py-0 px-1 btn-delete-record';
+    deleteBtn.title = deleteTitle;
+
+    const trashIcon = document.createElement('i');
+    trashIcon.className = 'bi bi-trash';
+    deleteBtn.appendChild(trashIcon);
+
+    rightDiv.appendChild(dateSpan);
+    rightDiv.appendChild(deleteBtn);
 
     li.appendChild(contentDiv);
-    li.appendChild(dateSpan);
+    li.appendChild(rightDiv);
 
-    // 新增到列表最上方（若想排在最後面可改用 appendChild）
-    healthRecordList.prepend(li);
+    return li;
+}
 
-    // 重置表單並關閉 Modal
-    phyRecordForm.reset();
-    const modalInstance = bootstrap.Modal.getInstance(addPhyyModalEl);
-    if (modalInstance) {
+// 共用：事件委派刪除功能（含確認視窗）
+function attachDeleteHandler(listEl, fallbackLabel) {
+    if (!listEl) return;
+
+    listEl.addEventListener('click', function (event) {
+        const deleteBtn = event.target.closest('.btn-delete-record');
+        if (!deleteBtn) return;
+
+        // 找到該按鈕所屬的那一整筆 <li> 並移除
+        const listItem = deleteBtn.closest('li');
+        if (!listItem) return;
+
+        // 抓取這筆紀錄的第一行標題，讓確認視窗更清楚
+        const recordTitle = listItem.querySelector('.fw-semibold')?.textContent.trim() || '這筆健康紀錄';
+
+        const confirmed = window.confirm(`確定要刪除「${recordTitle}」嗎？刪除後無法復原。`);
+        if (!confirmed) return;
+
+        listItem.remove();
+    });
+}
+// 啟用兩個列表的刪除功能
+attachDeleteHandler(healthRecordList, '這筆健康紀錄');
+attachDeleteHandler(vaccineRecordList, '這筆疫苗紀錄');
+
+
+// 監聽：新增近期健康紀錄
+if (phyRecordForm && healthRecordList) {
+    phyRecordForm.addEventListener('submit', function (event) {
+        event.preventDefault();// 阻止表單送出後重新整理頁面
+
+        const catName = document.getElementById('phyyCat').value.trim();
+        const titleText = document.getElementById('phyyTitle').value.trim();
+        const detailText = document.getElementById('phyyDetail').value.trim();
+        const dateText = getTodayFormatted();
+
+        if (!catName || !titleText) return;
+
+        // 建立 <li> 元素
+        const li = createRecordItem({
+            title: `${catName} · ${titleText}`,
+            subtitle: detailText,
+            date: dateText,
+            deleteTitle: '刪除健康紀錄'
+        });
+
+        // 新增到列表最上方（若想排在最後面可改用 appendChild）
+        healthRecordList.prepend(li);
+
+        // 重置表單並關閉 Modal
+        phyRecordForm.reset();
+        const modalInstance = bootstrap.Modal.getOrCreateInstance(addPhyyModalEl);
         modalInstance.hide();
-    }
-});
+    });
+}
 
 // 健康管理-新增疫苗紀錄
-const vaccineRecordForm = document.getElementById('vaccineRecordForm');
-const vaccineRecordList = document.getElementById('vaccineRecordList'); // 對應疫苗紀錄的 <ul>
-const addVaccineModalEl = document.getElementById('addVaccineModal');
+if (vaccineRecordForm && vaccineRecordList) {
+    vaccineRecordForm.addEventListener('submit', function (event) {
+        event.preventDefault();// 阻止表單送出後重新整理頁面
 
-vaccineRecordForm.addEventListener('submit', function (event) {
-    event.preventDefault(); // 阻止表單送出後重新整理頁面
+        const catInput = document.getElementById('vaccineCat');
+        const detailInput = document.getElementById('vaccineDetail');
 
-    const catInput = document.getElementById('vaccineCat');
-    const detailInput = document.getElementById('vaccineDetail');
+        const catName = catInput.value.trim();
+        const vaccineType = detailInput.value.trim();
+        const dateText = getTodayFormatted();
 
-    const catName = catInput.value.trim();
-    const vaccineType = detailInput.value.trim();
-    const dateText = getTodayFormatted();
+        if (!catName || !vaccineType) return;
 
-    if (!catName || !vaccineType) return;
+        // 建立 <li> 元素
+        const li = createRecordItem({
+            title: `${catName} · ${vaccineType}`,
+            date: dateText,
+            deleteTitle: '刪除疫苗紀錄'
+        });
 
-    // 建立 <li> 元素
-    const li = document.createElement('li');
-    li.className = 'list-group-item px-0 d-flex justify-content-between align-items-start';
+        // 新增到列表最上方（若想排在最後面可改用 appendChild）
+        vaccineRecordList.prepend(li);
 
-    // 左側文字容器
-    const contentDiv = document.createElement('div');
-
-    // 標題行：貓咪名稱 · 施打疫苗種類
-    const titleDiv = document.createElement('div');
-    titleDiv.className = 'fw-semibold';
-    titleDiv.textContent = `${catName} · ${vaccineType}`;
-    contentDiv.appendChild(titleDiv);
-
-    // 右側日期
-    const dateSpan = document.createElement('span');
-    dateSpan.className = 'text-muted text-nowrap ms-2';
-    dateSpan.textContent = dateText;
-
-    li.appendChild(contentDiv);
-    li.appendChild(dateSpan);
-
-    // 新增到列表最上方（若想排在最後面可改用 appendChild）
-    vaccineRecordList.prepend(li);
-
-    // 重置表單並關閉 Modal
-    vaccineRecordForm.reset();
-    const modalInstance = bootstrap.Modal.getInstance(addVaccineModalEl);
-    if (modalInstance) {
+        // 重置表單並關閉 Modal
+        vaccineRecordForm.reset();
+        const modalInstance = bootstrap.Modal.getOrCreateInstance(addVaccineModalEl);
         modalInstance.hide();
-    }
-});
+    });
+}
