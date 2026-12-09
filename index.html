@@ -272,17 +272,91 @@
 
                     <!-- 新增寵物 -->
                     <div class="col">
-                        <a href="寵物管理.html" class="text-decoration-none">
-                            <div
-                                class="card add-pet-card h-100 p-3 d-flex flex-column justify-content-center align-items-center text-center">
-                                <div class="rounded-circle bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center mb-3"
-                                    style="width: 56px; height: 56px;">
-                                    <i class="bi bi-plus-lg fs-3"></i>
-                                </div>
-                                <h6 class="fw-bold text-dark mb-1">新增寵物</h6>
-                                <p class="small text-muted mb-0">建立新的貓咪生活檔案</p>
+                        <!-- <a href="寵物管理.html" class="text-decoration-none"> -->
+                        <div class="card add-pet-card h-100 p-3 d-flex flex-column justify-content-center align-items-center text-center"
+                            role="button" data-bs-toggle="modal" data-bs-target="#new">
+                            <div class="rounded-circle bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center mb-3"
+                                style="width: 56px; height: 56px;">
+                                <i class="bi bi-plus-lg fs-3"></i>
                             </div>
-                        </a>
+                            <h6 class="fw-bold text-dark mb-1">新增寵物</h6>
+                            <p class="small text-muted mb-0">建立新的貓咪生活檔案</p>
+                        </div>
+                        <!-- </a> -->
+                    </div>
+                    <!-- modal -->
+                    <div id="new" class="modal fade" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <form>
+                                    <div class="modal-header">
+                                        <h5 class="modal-title"><i class="bi bi-window-plus me-2"></i>新增寵物檔案</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+
+                                    <div class="modal-body d-flex flex-column gap-3">
+                                        <!-- 姓名 -->
+                                        <div>
+                                            <label class="form-label fw-semibold">寵物姓名</label>
+                                            <input type="text" class="form-control">
+                                        </div>
+
+                                        <!-- 品種花色 -->
+                                        <div>
+                                            <label class="form-label fw-semibold">品種花色</label>
+                                            <input type="text" class="form-control" placeholder="例如：柴犬 / 赤色、米克斯 / 虎斑"
+                                                required>
+                                        </div>
+
+                                        <!-- 性別與年齡並排 -->
+                                        <div class="row g-3">
+                                            <div class="col-6">
+                                                <label class="form-label fw-semibold d-block">性別</label>
+                                                <div class="btn-group w-100" role="group">
+                                                    <input type="radio" class="btn-check" name="petGender"
+                                                        id="genderMale" value="公" required>
+                                                    <label class="btn btn-outline-secondary" for="genderMale">男生</label>
+
+                                                    <input type="radio" class="btn-check" name="petGender"
+                                                        id="genderFemale" value="母">
+                                                    <label class="btn btn-outline-secondary"
+                                                        for="genderFemale">女生</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-6">
+                                                <label class="form-label fw-semibold">年齡</label>
+                                                <div class="input-group">
+                                                    <input type="number" class="form-control" min="0" max="30"
+                                                        placeholder="例如：2" required>
+                                                    <span class="input-group-text">歲</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 結紮狀態 -->
+                                        <div>
+                                            <label class="form-label fw-semibold d-block">結紮狀態</label>
+                                            <div class="btn-group w-100" role="group">
+                                                <input type="radio" class="btn-check" name="neutered" id="neuteredYes"
+                                                    value="已結紮" required>
+                                                <label class="btn btn-outline-secondary" for="neuteredYes">已結紮</label>
+
+                                                <input type="radio" class="btn-check" name="neutered" id="neuteredNo"
+                                                    value="未結紮">
+                                                <label class="btn btn-outline-secondary" for="neuteredNo">未結紮</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">取消</button>
+                                        <button type="submit" class="btn btn-warning fw-semibold px-4">確定新增</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
